@@ -251,7 +251,7 @@ describe("lib/env, lib/utils, lib/validators, lib/tracking, lib/analytics & lib/
     });
 
     it("logs errors via reportError with and without context and runs analytics stubs safely", () => {
-      const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const errSpy = vi.spyOn(console, "error").mockImplementation(() => { });
 
       trackPageView("/work");
       trackEvent("cta_click", { page: "home" });
@@ -268,9 +268,11 @@ describe("lib/env, lib/utils, lib/validators, lib/tracking, lib/analytics & lib/
   describe("lib/site & lib/content single source of truth", () => {
     it("derives dynamic studio copy and route links from site and routes registries", () => {
       expect(site.shortMark).toBe("C*");
-      expect(site.proprietorName).toBe("Amit Kumar");
+      expect(site.proprietorName).toBe("Amit Shree Yadav");
+      expect(site.email).toBe("amitshreeyadav@gmail.com");
+      expect(site.phone).toBe("+91 7992022400");
       expect(site.legalStructure).toBe("Sole proprietorship");
-      expect(site.streetAddress).toBe("183, Pocket A, Mayur Vihar");
+      expect(site.streetAddress).toBe("183, Mayur Vihar");
       expect(site.postalCode).toBe("110091");
       expect(site.city).toContain(site.locality);
       expect(site.address).toContain(site.streetAddress);
@@ -289,7 +291,6 @@ describe("lib/env, lib/utils, lib/validators, lib/tracking, lib/analytics & lib/
         "About",
         "Services",
         "Work",
-        "Events",
         "Contact",
       ]);
       expect(content.nav.links.find((l) => l.label === "Home")?.href).toBe(routes.home);

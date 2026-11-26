@@ -115,9 +115,13 @@ describe("EnquiryForm & Phase 5 pages", () => {
       <EventsView initialStatus="upcoming" upcomingEvents={upcoming} pastEvents={past} />,
     );
 
-    expect(screen.getByText("[Event Name 1]")).toBeInTheDocument();
+    expect(
+      screen.getByText("Celebrity Cricket Cup — Next Edition Showcase"),
+    ).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: "Past" }));
-    expect(screen.getByText("[Past Event Name 1]")).toBeInTheDocument();
+    expect(
+      screen.getByText("Celebrity Cricket Cup 2018 — Bollywood vs. UP Celebrities"),
+    ).toBeInTheDocument();
     expect(await axe(eventsContainer)).toHaveNoViolations();
 
     const initialWork = getMockWork(undefined, 1, 9);

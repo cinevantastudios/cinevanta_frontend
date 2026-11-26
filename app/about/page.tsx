@@ -5,6 +5,7 @@ import {
   Button,
   Container,
   Placeholder,
+  SafeImage,
   Section,
   SectionHeading,
   Sticker,
@@ -13,7 +14,7 @@ import { CtaBlock } from "@/components/home/CtaBlock";
 import { Partners } from "@/components/home/Partners";
 import { RotatingBadge } from "@/components/home/RotatingBadge";
 import { content, type AboutCraftPillar } from "@/lib/content";
-import { routes } from "@/lib/site";
+import { mediaConfig, routes } from "@/lib/site";
 import { cn, createPageMetadata } from "@/lib/utils";
 
 export const metadata: Metadata = createPageMetadata({
@@ -94,12 +95,25 @@ export default function AboutPage() {
               </div>
 
               <div className="overflow-hidden rounded-frame border-2 border-ink bg-white p-3 transition-transform duration-[250ms] ease-[var(--ease-move)] xs:rotate-[1.5deg] hover:rotate-0 motion-reduce:transform-none">
-                <div className="overflow-hidden rounded-[14px] border-2 border-ink">
-                  <Placeholder
-                    tone="ink"
-                    ratio="4/5"
-                    label={content.about.studioStillLabel}
-                  />
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px] border-2 border-ink bg-ink">
+                  {content.about.studioStillImage ? (
+                    <SafeImage
+                      src={content.about.studioStillImage}
+                      alt={content.about.studioStillLabel}
+                      fill
+                      sizes={mediaConfig.gridCardSizes}
+                      className="object-cover"
+                      fallbackLabel={content.about.studioStillLabel}
+                      fallbackTone="ink"
+                      fallbackRatio="4/5"
+                    />
+                  ) : (
+                    <Placeholder
+                      tone="ink"
+                      ratio="4/5"
+                      label={content.about.studioStillLabel}
+                    />
+                  )}
                 </div>
                 <div className="flex items-center justify-between px-2 pt-3 pb-1">
                   <span className="font-meta text-ink">{content.about.studioStillMeta}</span>
@@ -243,12 +257,25 @@ export default function AboutPage() {
             {/* Proprietor Portrait Frame */}
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-frame border-2 border-ink bg-white p-3 xs:-rotate-[1.25deg]">
-                <div className="overflow-hidden rounded-[14px] border-2 border-ink">
-                  <Placeholder
-                    tone="sand"
-                    ratio="4/5"
-                    label={content.about.proprietorPortraitLabel}
-                  />
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px] border-2 border-ink bg-sand">
+                  {content.about.proprietorPortraitImage ? (
+                    <SafeImage
+                      src={content.about.proprietorPortraitImage}
+                      alt={content.about.proprietorName}
+                      fill
+                      sizes={mediaConfig.gridCardSizes}
+                      className="object-cover"
+                      fallbackLabel={content.about.proprietorPortraitLabel}
+                      fallbackTone="sand"
+                      fallbackRatio="4/5"
+                    />
+                  ) : (
+                    <Placeholder
+                      tone="sand"
+                      ratio="4/5"
+                      label={content.about.proprietorPortraitLabel}
+                    />
+                  )}
                 </div>
               </div>
             </div>

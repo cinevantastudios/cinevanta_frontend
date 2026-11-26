@@ -58,11 +58,25 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <dl className="space-y-4 text-[1rem]">
                 <div>
                   <dt className="font-meta text-muted">Email</dt>
-                  <dd className="mt-1 font-medium text-ink">{site.email}</dd>
+                  <dd className="mt-1 font-medium text-ink">
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="underline decoration-2 underline-offset-4 transition-opacity duration-150 hover:opacity-75"
+                    >
+                      {site.email}
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt className="font-meta text-muted">Phone</dt>
-                  <dd className="mt-1 font-medium text-ink">{site.phone}</dd>
+                  <dd className="mt-1 font-medium text-ink">
+                    <a
+                      href={`tel:${site.phone}`}
+                      className="underline decoration-2 underline-offset-4 transition-opacity duration-150 hover:opacity-75"
+                    >
+                      {site.phone}
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt className="font-meta text-muted">Address</dt>

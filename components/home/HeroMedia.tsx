@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Play, Volume2, VolumeX } from "lucide-react";
 import { Placeholder } from "@/components/ui";
+import { toPrivacyEmbedUrl } from "@/components/work/WorkDialog";
 import { reportError } from "@/lib/analytics";
 import { content } from "@/lib/content";
 import { usePrefersReducedMotion } from "@/lib/hooks";
@@ -13,13 +14,15 @@ export interface HeroMediaProps {
 }
 
 /**
- * 16:9 hero showreel container supporting muted autoplaying video, reduced-motion poster fallback,
+ * 16:9 hero showreel container supporting privacy-enhanced YouTube/Vimeo embeds,
+ * muted autoplaying video files, reduced-motion poster fallback,
  * and an intentional studio placeholder when no showreel asset is configured yet.
  */
 export function HeroMedia({ showreel }: HeroMediaProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(true);
   const [playingReduced, setPlayingReduced] = useState(false);
+  const [playingEmbed, setPlayingEmbed] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
 
   function toggleMute() {
@@ -56,6 +59,8 @@ export function HeroMedia({ showreel }: HeroMediaProps) {
     );
   }
 
+  const embedUrl = toPrivacyEmbedUrl(showreel.videoUrl);
+
   return (
     <div
       data-surface="ink"
@@ -66,7 +71,43 @@ export function HeroMedia({ showreel }: HeroMediaProps) {
         <span className="font-meta text-cream">{content.hero.showreelLabel}</span>
       </div>
 
-      {reducedMotion && !playingReduced ? (
+      {embedUrl ? (
+        playingEmbed ? (
+          <iframe
+            src={embedUrl}
+            title={content.hero.showreelLabel}
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+            className="h-full w-full border-0"
+          />
+        ) : (
+          <div className="relative flex h-full w-full items-center justify-center bg-ink">
+            {showreel.posterUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element -- Hero poster frame before on-demand iframe mount
+              <img
+                src={showreel.posterUrl}
+                alt={content.hero.showreelLabel}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <Placeholder
+                tone="ink"
+                ratio="16/9"
+                label={content.hero.showreelPlaceholder}
+                className="h-full"
+              />
+            )}
+            <button
+              type="button"
+              onClick={() => setPlayingEmbed(true)}
+              aria-label={content.hero.playShowreelLabel}
+              className="absolute inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-ink bg-yellow text-ink transition-colors duration-200 hover:bg-cream"
+            >
+              <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+            </button>
+          </div>
+        )
+      ) : reducedMotion && !playingReduced ? (
         <div className="relative flex h-full w-full items-center justify-center bg-ink">
           {showreel.posterUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- Video poster fallback under reduced motion

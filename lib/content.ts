@@ -10,6 +10,7 @@ export interface ServiceItem {
   detail: string;
   deliverables: readonly string[];
   placeholderLabel: string;
+  imageUrl?: string;
   tone: ServiceCardTone;
   href: string;
   enquiryHref: string;
@@ -69,8 +70,7 @@ export const content = {
   meta: {
     titleTemplate: `%s | ${site.name}`,
     defaultTitle: `${site.name} | Film, advertising and live events in ${site.locality}`,
-    // Placeholder copy to confirm with proprietor
-    defaultDescription: `${site.name} is a ${site.locality} production house for films, advertising, live events, fashion shows and corporate events.`,
+    defaultDescription: `${site.name} is a ${site.locality} production house founded by filmmaker ${site.proprietorName} for feature films, short films, advertising campaigns, celebrity cricket tournaments, fashion pageants and corporate events.`,
   },
   nav: {
     skipToContent: "Skip to content",
@@ -190,7 +190,7 @@ export const content = {
         title: "Film & Content",
         description: "Films, web series, documentaries, shorts and music videos.",
         detail:
-          "Narrative and non-fiction production from script development and casting through principal photography, editorial, sound design and final theatrical or streaming masters.",
+          "Narrative and non-fiction production from script development and casting through principal photography, editorial, Dolby sound design and theatrical or streaming release — led by writer-director Amit Shree Yadav's feature film Kutumb: The Family (2017, T-Series) and inspirational short film Gannu (2021, Pocket Films).",
         deliverables: [
           "Feature films",
           "Web series & OTT",
@@ -198,7 +198,8 @@ export const content = {
           "Short films",
           "Music videos",
         ],
-        placeholderLabel: "[FILM SET OR CAMERA RIG STILL]",
+        placeholderLabel: "KUTUMB: THE FAMILY • THEATRICAL FEATURE (T-SERIES)",
+        imageUrl: "https://i.ytimg.com/vi/PUoXll37KB4/hqdefault.jpg",
         tone: "yellow",
         href: routes.workByCategory("film"),
         enquiryHref: routes.contactByType("film"),
@@ -208,7 +209,7 @@ export const content = {
         title: "Advertising",
         description: "Ad films, TVCs, digital ads and branded content.",
         detail:
-          "High-impact commercial storytelling crafted for broadcast television, digital platforms, cinema screens and social campaigns — from storyboard and casting to multi-format cutdowns.",
+          "High-impact commercial storytelling and celebrity campaign production for broadcast television, digital platforms, cinema screens and stadium promotions — including star-led promotional films and captain bytes featuring Suniel Shetty for the Celebrity Cricket Cup in Lucknow.",
         deliverables: [
           "TV commercials (TVCs)",
           "Digital ad films",
@@ -216,7 +217,8 @@ export const content = {
           "Launch films",
           "Social video cutdowns",
         ],
-        placeholderLabel: "[COMMERCIAL SHOOT FRAME]",
+        placeholderLabel: "SUNIEL SHETTY CAPTAIN PROMO • CELEBRITY CRICKET CUP",
+        imageUrl: "https://i.ytimg.com/vi/rlwyqTEnh1w/hqdefault.jpg",
         tone: "sand",
         href: routes.workByCategory("advertising"),
         enquiryHref: routes.contactByType("advertising"),
@@ -226,7 +228,7 @@ export const content = {
         title: "Live Events & Sports",
         description: "Celebrity cricket, concerts, award nights and festivals.",
         detail:
-          "Large-format live entertainment and sporting spectacles designed for stadium and arena audiences, combining show direction, artist booking, broadcast capture and venue operations.",
+          "Large-format live entertainment and sporting spectacles designed for stadium and arena audiences — anchored by the Celebrity Cricket Cup 2018 (Bollywood vs. UP Celebrities) at the 50,000-seat Bharat Ratna Shri Atal Bihari Vajpayee Ekana International Cricket Stadium in Lucknow, ticketed on BookMyShow and featuring Suniel Shetty, Sonu Sood, Rajpal Yadav, Ravi Kishan and Dinesh Lal Yadav.",
         deliverables: [
           "Celebrity cricket matches",
           "Live concerts",
@@ -234,7 +236,8 @@ export const content = {
           "Cultural festivals",
           "Multi-cam live capture",
         ],
-        placeholderLabel: "[STADIUM OR CONCERT STAGE PHOTO]",
+        placeholderLabel: "CELEBRITY CRICKET CUP • EKANA STADIUM LUCKNOW",
+        imageUrl: "https://i.ytimg.com/vi/mOokta31Fmk/hqdefault.jpg",
         tone: "white",
         href: routes.workByCategory("live_event"),
         enquiryHref: routes.contactByType("live_event"),
@@ -244,7 +247,7 @@ export const content = {
         title: "Fashion & Talent",
         description: "Fashion shows, pageants, talent hunts and artist management.",
         detail:
-          "Runway choreography, designer showcases, regional and national talent hunts, pageants and ongoing artist representation for screen and stage.",
+          "Runway choreography, regional modeling pageants, talent discovery platforms and artist mentorship — highlighted by director Amit Shree Yadav's role on the celebrity jury panel of Mr. & Miss UP (Uttar Pradesh), scouting and mentoring emerging actors and models for mainstream cinema.",
         deliverables: [
           "Runway & fashion shows",
           "Pageants",
@@ -252,7 +255,8 @@ export const content = {
           "Artist management",
           "Lookbooks & showreels",
         ],
-        placeholderLabel: "[RUNWAY & BACKSTAGE FRAME]",
+        placeholderLabel: "MR. & MISS UP • REGIONAL FASHION & TALENT PLATFORM",
+        imageUrl: "https://i.ytimg.com/vi/7E4XKa8z1MQ/hqdefault.jpg",
         tone: "ink",
         href: routes.workByCategory("fashion"),
         enquiryHref: routes.contactByType("fashion"),
@@ -262,15 +266,16 @@ export const content = {
         title: "Corporate Events",
         description: "Launches, conferences, brand activations and summits.",
         detail:
-          "Turnkey stage design, AV production, speaker choreography and experiential brand environments for flagship corporate moments, conferences and leadership summits.",
+          "Turnkey stage design, film music launch galas, press conferences and multi-camera television broadcast coverage — from the grand Mumbai soundtrack launch of Kutumb: The Family at The Classic Club with Chief Guest Rakhi Sawant to national TV broadcast capture with Bharat Samachar at Atal Stadium.",
         deliverables: [
-          "Product launches",
+          "Product & music launches",
           "Conferences & summits",
           "Brand activations",
           "Annual galas & awards",
-          "Experiential booths",
+          "Broadcast & press coverage",
         ],
-        placeholderLabel: "[CORPORATE STAGE & LIGHTING STILL]",
+        placeholderLabel: "ATAL STADIUM BROADCAST & PRESS COVERAGE",
+        imageUrl: "https://i.ytimg.com/vi/hsQqNP-azbI/hqdefault.jpg",
         tone: "yellow",
         href: routes.workByCategory("corporate"),
         enquiryHref: routes.contactByType("corporate"),
@@ -395,10 +400,11 @@ export const content = {
   about: {
     pageTitle: "About",
     kicker: `Est. ${site.foundedYear} • ${site.city}`,
-    lead: `${site.name} is an independent production house in ${site.city} built for stories on screen, campaigns for brands, and live moments on stage.`,
-    statement: "[One or two sentences about the studio in the proprietor's own words]",
-    statementCaption: `${site.name} • ${site.city}`,
-    studioStillLabel: "[STUDIO FLOOR OR SET STILL]",
+    lead: `${site.name} is an independent production house in ${site.city} founded by filmmaker ${site.proprietorName} — built for stories on screen, celebrity campaigns for brands, and stadium-scale moments on stage.`,
+    statement: "Whenever you make good cinema, the public accepts that film with heart.",
+    statementCaption: `${site.proprietorName} • Founder & Director, ${site.name}`,
+    studioStillImage: "https://i.ytimg.com/vi/PUoXll37KB4/hqdefault.jpg",
+    studioStillLabel: "KUTUMB: THE FAMILY • THEATRICAL FEATURE FILM",
     studioStillMeta: `${site.locality} • EST. ${site.foundedYear}`,
     primaryCta: { label: "See our work", href: routes.work },
     secondaryCta: { label: "Explore services", href: routes.services },
@@ -413,30 +419,32 @@ export const content = {
         meta: "Craft ✦ Development",
         title: "Story, format & direction",
         description:
-          "Every project starts with a clear narrative or show format — scripts, commercial treatments, stage blueprints and casting assembled in-house.",
+          "Every project starts with a clear narrative or show format — feature screenplays, short-film treatments, stadium tournament blueprints and casting assembled in-house.",
         tone: "yellow",
       },
       {
         meta: "Craft ✦ Production",
         title: "Crews, cameras & stagecraft",
         description:
-          "Full-unit film crews, commercial shoot production, stadium and runway staging, lighting rigs, sound engineering and on-ground show calling.",
+          "Full-unit film crews, celebrity campaign production, 50,000-seat stadium and runway staging, lighting rigs, Dolby sound engineering and on-ground show calling.",
         tone: "cream",
       },
       {
         meta: "Craft ✦ Presentation",
         title: "Post, masters & live audiences",
         description:
-          "Editorial, colour, sound mix and broadcast/OTT masters for screen work alongside ticketed and invitation-only live experiences.",
+          "Editorial, colour grading, sound mix and theatrical/OTT masters for screen work alongside BookMyShow-ticketed and televised live experiences.",
         tone: "ink",
       },
     ] satisfies AboutCraftPillar[],
     proprietorHeading: "Leadership",
     proprietorSticker: site.legalStructure,
-    proprietorRole: "Founder & Proprietor",
+    proprietorRole: "Founder, Film Director & Producer",
     proprietorName: site.proprietorName,
-    proprietorBio: "[Short bio]",
-    proprietorPortraitLabel: "[PROPRIETOR PORTRAIT]",
+    proprietorBio:
+      "Amit Shree Yadav (also credited as Amit Shri Yadav) is an Indian film director, screenwriter, and live-event producer. He wrote and directed the theatrical Hindi family drama Kutumb: The Family (2017, starring Alok Nath and Rajpal Yadav, soundtrack on T-Series) and the inspirational short film Gannu (2021, Pocket Films). Beyond cinema, he organized the star-studded Celebrity Cricket Cup (2018) at Ekana International Cricket Stadium in Lucknow featuring Suniel Shetty, Sonu Sood, and Ravi Kishan, and serves as a celebrity judge and mentor for regional talent platforms including Mr. & Miss UP.",
+    proprietorPortraitImage: "/images/amit-shree-yadav.jpg",
+    proprietorPortraitLabel: "AMIT SHREE YADAV • FOUNDER & DIRECTOR",
     factSheetHeading: "Studio sheet",
     facts: [
       { label: "Studio", value: site.name },

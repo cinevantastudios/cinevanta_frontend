@@ -41,7 +41,9 @@ describe("Home page sections", () => {
       "href",
       "/work?category=corporate",
     );
-    expect(screen.getByText("[Event Name 1]")).toBeInTheDocument();
+    expect(
+      screen.getByText("Celebrity Cricket Cup — Next Edition Showcase"),
+    ).toBeInTheDocument();
     expect(screen.getByText("Got a story, a brand or a stage?")).toBeInTheDocument();
 
     const results = await axe(container);
@@ -53,9 +55,13 @@ describe("Home page sections", () => {
     const work = getMockWork(undefined, 1, 3);
     render(<WorkPreview items={work.items} />);
 
-    await user.click(screen.getByRole("button", { name: /\[Project Title 1\]/ }));
+    await user.click(
+      screen.getByRole("button", { name: /Kutumb: The Family — Feature Film \(T-Series\)/ }),
+    );
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByText("[Project description placeholder]")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Theatrical Hindi family drama written \(story, screenplay & dialogues\)/),
+    ).toBeInTheDocument();
   });
 
   it("renders empty states for zero work items and zero upcoming/past events", () => {

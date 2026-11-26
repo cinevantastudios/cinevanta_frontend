@@ -40,7 +40,9 @@ describe("Empty-state matrix (Spec section 15)", () => {
       }
 
       if (scenario.hasEvents) {
-        expect(screen.getByText("[Event Name 1]")).toBeInTheDocument();
+        expect(
+          screen.getByText("Celebrity Cricket Cup — Next Edition Showcase"),
+        ).toBeInTheDocument();
       } else {
         expect(
           screen.getByText(

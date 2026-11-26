@@ -14,32 +14,29 @@ export const themeColors = {
   lineOnInk: "#5A5148",
 } as const;
 
-/** Canonical application route paths and query URL builders so navigation, CTAs, and sitemaps share one source of truth. */
+/** Canonical application route paths and one-page section anchors so navigation, CTAs, and sitemaps share one source of truth. */
 export const routes = {
   home: "/",
-  services: "/services",
-  work: "/work",
-  events: "/events",
-  about: "/about",
-  contact: "/contact",
+  services: "/#services",
+  work: "/#work",
+  events: "/#events",
+  about: "/#about",
+  contact: "/#contact",
   privacy: "/privacy",
   terms: "/terms",
   styleguide: "/styleguide",
-  serviceAnchor: (category: WorkCategory) => `/services#${category}`,
-  workByCategory: (category?: WorkCategory | "all") =>
-    !category || category === "all" ? "/work" : `/work?category=${category}`,
-  eventsByStatus: (status?: EventStatus) =>
-    !status ? "/events" : `/events?status=${status}`,
-  eventAnchor: (status: EventStatus, slug: string) =>
-    `/events?status=${status}#${encodeURIComponent(slug)}`,
-  contactByType: (type?: EnquiryType) =>
-    !type ? "/contact" : `/contact?type=${type}`,
+  serviceAnchor: (category: WorkCategory) => `/#${category}`,
+  workByCategory: (_category?: WorkCategory | "all") => "/#work",
+  eventsByStatus: (_status?: EventStatus) => "/#events",
+  eventAnchor: (_status: EventStatus, slug: string) =>
+    `/#${encodeURIComponent(slug)}`,
+  contactByType: (_type?: EnquiryType) => "/#contact",
 } as const;
 
 /** Centralized pagination and section item-count limits across home, work, events, and ad strip. */
 export const displayLimits = {
   workPageSize: 9,
-  homeWorkPreviewCount: 3,
+  homeWorkPreviewCount: 6,
   homePastEventsCount: 4,
   maxAdSlides: 5,
 } as const;
@@ -116,9 +113,9 @@ export interface SiteConfig {
 
 const STUDIO_NAME = "Cinevanta Studios";
 const STUDIO_WORDMARK = "Cinevanta";
-const STUDIO_PROPRIETOR_NAME = "Amit Kumar";
+const STUDIO_PROPRIETOR_NAME = "Amit Shree Yadav";
 const STUDIO_LEGAL_STRUCTURE = "Sole proprietorship";
-const STUDIO_STREET_ADDRESS = "183, Pocket A, Mayur Vihar";
+const STUDIO_STREET_ADDRESS = "183, Mayur Vihar";
 const STUDIO_LOCALITY = "Delhi";
 const STUDIO_POSTAL_CODE = "110091";
 const STUDIO_COUNTRY_NAME = "India";
@@ -143,19 +140,29 @@ export const site: SiteConfig = {
   htmlLang: "en",
   timeZone: "Asia/Kolkata",
   foundedYear: STUDIO_FOUNDED_YEAR,
-  email: "[email]@[domain]",
-  phone: "[Phone]",
-  responseTime: "[We reply within X working days]",
+  email: "amitshreeyadav@gmail.com",
+  phone: "+91 7992022400",
+  responseTime: "We reply within 1–2 working days.",
   copyright: `© ${STUDIO_FOUNDED_YEAR} ${STUDIO_NAME}`,
   url: getEnvSiteUrl(),
-  showreel: null,
+  showreel: {
+    videoUrl: "https://www.youtube.com/watch?v=PUoXll37KB4",
+    posterUrl: "https://i.ytimg.com/vi/PUoXll37KB4/hqdefault.jpg",
+  },
   socials: [
     { label: "Instagram", href: "#" },
-    { label: "YouTube", href: "#" },
+    { label: "YouTube", href: "https://www.youtube.com/@ammiyadav" },
     { label: "LinkedIn", href: "#" },
     { label: "X", href: "#" },
   ],
-  partners: ["[Brand]", "[Partner]", "[Sponsor]", "[Platform]"],
+  partners: [
+    "T-Series",
+    "Pocket Films",
+    "BookMyShow",
+    "Shyam Entertainments",
+    "Navlam Film Productions",
+    "Prizm Production",
+  ],
 };
 
 /** Formats the studio's single-line contact summary (email • phone • city) from `site`. */

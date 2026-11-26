@@ -4,6 +4,7 @@ import {
   Button,
   Container,
   Placeholder,
+  SafeImage,
   Section,
   SectionHeading,
   Sticker,
@@ -11,7 +12,7 @@ import {
 import { CtaBlock } from "@/components/home/CtaBlock";
 import { Marquee } from "@/components/home/Marquee";
 import { content, type ServiceCardTone, type ServiceProcessStep } from "@/lib/content";
-import { routes } from "@/lib/site";
+import { mediaConfig, routes } from "@/lib/site";
 import { cn, createPageMetadata } from "@/lib/utils";
 
 export const metadata: Metadata = createPageMetadata({
@@ -119,12 +120,25 @@ export default function ServicesPage() {
                         frameRotation,
                       )}
                     >
-                      <div className="overflow-hidden rounded-[14px] border-2 border-ink">
-                        <Placeholder
-                          tone={isInk ? "yellow" : "ink"}
-                          ratio="4/3"
-                          label={service.placeholderLabel}
-                        />
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] border-2 border-ink bg-ink">
+                        {service.imageUrl ? (
+                          <SafeImage
+                            src={service.imageUrl}
+                            alt={service.title}
+                            fill
+                            sizes={mediaConfig.gridCardSizes}
+                            className="object-cover"
+                            fallbackLabel={service.placeholderLabel}
+                            fallbackTone={isInk ? "yellow" : "ink"}
+                            fallbackRatio="4/3"
+                          />
+                        ) : (
+                          <Placeholder
+                            tone={isInk ? "yellow" : "ink"}
+                            ratio="4/3"
+                            label={service.placeholderLabel}
+                          />
+                        )}
                       </div>
                     </div>
                   </div>
