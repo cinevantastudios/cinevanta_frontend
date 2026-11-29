@@ -353,7 +353,7 @@ export const content = {
     privacyNotePrefix: "Read our",
     submitLabel: "Notify me",
     submittingLabel: "Sending...",
-    successMessage: "Done. We will be in touch.",
+    successMessage: "This feature is not working yet.",
     errorMessage: "We could not save your details. Check your connection and try again.",
     closeLabel: "Close",
   },
@@ -389,9 +389,8 @@ export const content = {
     ] satisfies Array<{ value: EnquiryType; label: string }>,
     submitLabel: "Send enquiry",
     sendingLabel: "Sending...",
-    successTitle: "Enquiry received",
-    successMessage: (name: string) =>
-      `Thanks, ${name}. We received your enquiry and will reply by email or phone.`,
+    successTitle: "Feature not available yet",
+    successMessage: (_name: string) => "This feature is not working yet.",
     errorMessage: (email: string) =>
       `We could not send your enquiry. Check your connection and try again, or email ${email}.`,
     errorFallbackEmail: (email: string) => `You can also reach us directly at ${email}.`,

@@ -49,7 +49,7 @@ export function AdControls({
         type="button"
         onClick={onPrev}
         aria-label={content.adStrip.prevLabel}
-        className={cn(arrowClasses, "left-4")}
+        className={cn(arrowClasses, "left-6")}
       >
         <ChevronLeft className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -58,7 +58,7 @@ export function AdControls({
         type="button"
         onClick={onNext}
         aria-label={content.adStrip.nextLabel}
-        className={cn(arrowClasses, "right-4")}
+        className={cn(arrowClasses, "right-6")}
       >
         <ChevronRight className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -69,7 +69,10 @@ export function AdControls({
         onClick={onTogglePause}
         aria-label={isUserPaused ? content.adStrip.playLabel : content.adStrip.pauseLabel}
         aria-pressed={isUserPaused}
-        className="absolute right-4 bottom-3 z-[4] inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink bg-cream text-ink transition-colors duration-150 hover:bg-yellow"
+        className={cn(
+          "absolute right-6 bottom-6 z-[4] inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink bg-cream text-ink transition-[opacity,background-color] duration-150 hover:bg-yellow hover:opacity-100 focus-visible:opacity-100",
+          isUserPaused ? "opacity-100" : "opacity-25",
+        )}
       >
         {isUserPaused ? (
           <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
@@ -78,10 +81,10 @@ export function AdControls({
         )}
       </button>
 
-      {/* Dots indicator */}
+      {/* Dots indicator positioned directly below the ad section without shifting Hero layout */}
       <div
         data-surface="ink"
-        className="absolute bottom-3 left-1/2 z-[4] flex -translate-x-1/2 items-center gap-0.5 rounded-pill bg-ink/70 px-2 py-0.5"
+        className="absolute top-full left-1/2 z-[4] mt-3.5 flex -translate-x-1/2 items-center gap-0.5 rounded-pill bg-ink/70 px-2 py-0.5"
       >
         {Array.from({ length: total }).map((_, index) => {
           const active = index === activeIndex;
@@ -92,7 +95,7 @@ export function AdControls({
               onClick={() => onSelectSlide(index)}
               aria-label={content.adStrip.goToSlideLabel(index + 1)}
               aria-current={active ? "true" : undefined}
-              className="inline-flex min-h-[24px] min-w-[24px] items-center justify-center rounded-full"
+              className="inline-flex min-h-[18px] min-w-[20px] items-center justify-center rounded-full"
             >
               <span
                 aria-hidden="true"

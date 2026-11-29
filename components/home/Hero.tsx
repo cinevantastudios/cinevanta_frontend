@@ -20,12 +20,12 @@ export function Hero({ showreel }: HeroProps) {
     <LazyMotion features={domAnimation}>
       <section className="relative bg-cream pt-10 pb-14 md:pt-12 md:pb-16 lg:pt-14 lg:pb-[65px]">
         <Container className="relative">
-          {/* Desktop rotating badge: right 3.5rem (50.4px), top 2.5rem (36px) */}
+          {/* Desktop 3D cinema camera aligned with the H1 display block */}
           <m.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, delay: 0.48, ease: EASE_MOVE }}
-            className="hidden lg:block lg:absolute lg:top-10 lg:right-14 lg:z-[2]"
+            transition={{ duration: 0.45, delay: 0.35, ease: EASE_MOVE }}
+            className="hidden lg:block lg:absolute lg:top-11 lg:right-6 lg:z-[2] xl:top-12 xl:right-8"
           >
             <RotatingBadge />
           </m.div>

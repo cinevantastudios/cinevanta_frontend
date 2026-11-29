@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Sticker } from "@/components/ui";
 import { content } from "@/lib/content";
 import { mediaConfig } from "@/lib/site";
 import { cn, isExternalHref, isSafeHref } from "@/lib/utils";
@@ -20,7 +19,6 @@ export interface AdSlideProps {
 export function AdSlide({ ad, index, total, isActive, onSlideClick }: AdSlideProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
-  const label = ad.label?.trim() || content.adStrip.defaultLabel;
   const safeLink = isSafeHref(ad.linkUrl);
   const external = safeLink && isExternalHref(ad.linkUrl);
   const linkClassName = cn(
@@ -31,12 +29,6 @@ export function AdSlide({ ad, index, total, isActive, onSlideClick }: AdSlidePro
 
   const slideContent = (
     <>
-      <span className="pointer-events-none absolute top-3 left-3 z-[2]">
-        <Sticker rotation={0} className="px-3 py-1 text-[9px]">
-          {label}
-        </Sticker>
-      </span>
-
       {imageFailed ? (
         <div className="flex h-full w-full items-center justify-center bg-yellow px-12 text-center text-ink">
           <span className="font-display-expanded text-[24px] md:text-[36px]">{ad.title}</span>

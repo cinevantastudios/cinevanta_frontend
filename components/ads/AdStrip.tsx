@@ -255,7 +255,7 @@ export function AdStrip({ ads, renderedAtIso, className }: AdStripProps) {
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
       className={cn(
-        "group/strip relative z-[var(--z-ad-strip)] w-full overflow-hidden border-y-[3px] border-ink bg-yellow",
+        "group/strip relative z-[var(--z-ad-strip)] w-full border-y-[3px] border-ink bg-yellow",
         className,
       )}
     >
@@ -271,29 +271,31 @@ export function AdStrip({ ads, renderedAtIso, className }: AdStripProps) {
       </div>
 
       {/* Slides track */}
-      <div
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onTouchCancel={handleTouchEnd}
-        style={{
-          touchAction: "pan-y",
-          transform: `translate3d(calc(-${activeIndex * 100}% + ${dragOffsetPx}px), 0, 0)`,
-          transitionDuration: isDragging || reducedMotion ? "0ms" : "600ms",
-          transitionTimingFunction: "cubic-bezier(0.22, 0.8, 0.2, 1)",
-        }}
-        className="flex w-full transition-transform will-change-transform"
-      >
-        {activeAds.map((ad, index) => (
-          <AdSlide
-            key={ad.id}
-            ad={ad}
-            index={index}
-            total={total}
-            isActive={index === activeIndex}
-            onSlideClick={trackAdClick}
-          />
-        ))}
+      <div className="relative w-full overflow-hidden">
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          style={{
+            touchAction: "pan-y",
+            transform: `translate3d(calc(-${activeIndex * 100}% + ${dragOffsetPx}px), 0, 0)`,
+            transitionDuration: isDragging || reducedMotion ? "0ms" : "600ms",
+            transitionTimingFunction: "cubic-bezier(0.22, 0.8, 0.2, 1)",
+          }}
+          className="flex w-full transition-transform will-change-transform"
+        >
+          {activeAds.map((ad, index) => (
+            <AdSlide
+              key={ad.id}
+              ad={ad}
+              index={index}
+              total={total}
+              isActive={index === activeIndex}
+              onSlideClick={trackAdClick}
+            />
+          ))}
+        </div>
       </div>
 
       {/* Controls: Prev, Next, Pause/Play, Dots, Progress bar */}

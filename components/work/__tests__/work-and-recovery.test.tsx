@@ -257,6 +257,6 @@ describe("WorkDialog, SafeImage, WorkGrid resilience, HeroMedia & ErrorPage", ()
     expect(postSpy).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole("button", { name: "Notify me" }));
-    expect(await screen.findByText("Done. We will be in touch.")).toBeInTheDocument();
+    expect(await screen.findByText("This feature is not working yet.")).toBeInTheDocument();
   });
 });

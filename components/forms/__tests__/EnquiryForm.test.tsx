@@ -77,9 +77,7 @@ describe("EnquiryForm & Phase 5 pages", () => {
     await user.click(screen.getByRole("button", { name: "Send enquiry" }));
 
     expect(
-      await screen.findByText(
-        "Thanks, Asha Verma. We received your enquiry and will reply by email or phone.",
-      ),
+      await screen.findByText("This feature is not working yet."),
     ).toBeInTheDocument();
     expect(postSpy).toHaveBeenCalledTimes(1);
   });

@@ -134,7 +134,7 @@ describe("Global layout & registration flow", () => {
     await user.click(screen.getByRole("button", { name: "Notify me" }));
 
     await waitFor(() => {
-      expect(screen.getByText("Done. We will be in touch.")).toBeInTheDocument();
+      expect(screen.getByText("This feature is not working yet.")).toBeInTheDocument();
     });
     expect(postSpy).toHaveBeenCalledWith({
       email: undefined,
@@ -167,7 +167,7 @@ describe("Global layout & registration flow", () => {
     await user.click(screen.getByRole("button", { name: "Notify me" }));
 
     await waitFor(() => {
-      expect(screen.getByText("Done. We will be in touch.")).toBeInTheDocument();
+      expect(screen.getByText("This feature is not working yet.")).toBeInTheDocument();
     });
     expect(postSpy).toHaveBeenCalledWith({
       email: "fan@example.com",
