@@ -285,5 +285,120 @@ describe("AdStrip", () => {
     );
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
+
+  it("wraps circularly from last slide to first from the right, and first to last from the left", () => {
+    const ads = [makeAd("one", 1), makeAd("two", 2)];
+    const { container } = render(<AdStrip ads={ads} />);
+    const track = container.querySelector(".will-change-transform") as HTMLElement;
+
+    // Starts at trackIndex 1 (-100%)
+    expect(track.style.transform).toContain("-100%");
+
+    // Next -> slide 2 at trackIndex 2 (-200%)
+    fireEvent.click(screen.getByRole("button", { name: "Next slide" }));
+    expect(track.style.transform).toContain("-200%");
+    expect(screen.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+
+    // Next from last slide -> moves forward to cloned first slide at trackIndex 3 (-300%)
+    fireEvent.click(screen.getByRole("button", { name: "Next slide" }));
+    expect(track.style.transform).toContain("-300%");
+    expect(track.style.transitionDuration).toBe("600ms");
+    expect(screen.getByRole("button", { name: "Go to slide 1" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+
+    // After transition completes, snaps silently back to real slide 1 (-100%)
+    act(() => {
+      vi.advanceTimersByTime(650);
+    });
+    expect(track.style.transform).toContain("-100%");
+    expect(track.style.transitionDuration).toBe("0ms");
+
+    // Prev from first slide -> moves backward to cloned last slide at trackIndex 0 (0%)
+    fireEvent.click(screen.getByRole("button", { name: "Previous slide" }));
+    expect(track.style.transform).toContain("-0%");
+    expect(track.style.transitionDuration).toBe("600ms");
+    expect(screen.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+
+    // After transition completes, snaps silently to real slide 2 (-200%)
+    act(() => {
+      vi.advanceTimersByTime(650);
+    });
+    expect(track.style.transform).toContain("-200%");
+    expect(track.style.transitionDuration).toBe("0ms");
+  });
+
+  it("supports mouse left-click drag to slide and suppresses link click during drag", () => {
+    const clickSpy = vi.spyOn(tracking, "trackAdClick");
+    const ads = [makeAd("one", 1), makeAd("two", 2)];
+    const { container } = render(<AdStrip ads={ads} />);
+    const track = container.querySelector(".will-change-transform") as HTMLElement;
+
+    // Left-click and drag left -> advances to slide 2
+    fireEvent.mouseDown(track, { button: 0, clientX: 250, clientY: 50 });
+    fireEvent.mouseMove(window, { clientX: 170, clientY: 52 });
+    fireEvent.mouseUp(window);
+    expect(screen.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+
+    // Click immediately after drag is suppressed
+    const links = screen.getAllByRole("link", { hidden: true });
+    const targetLink = links[1]!;
+    fireEvent.click(targetLink);
+    expect(clickSpy).not.toHaveBeenCalled();
+
+    // Flush post-mouseup reset timer, then normal click works
+    act(() => {
+      vi.advanceTimersByTime(10);
+    });
+    fireEvent.click(targetLink);
+    expect(clickSpy).toHaveBeenCalledWith("two");
+  });
+
+  it("supports trackpad two-finger horizontal wheel swipe and ignores vertical scroll", () => {
+    const ads = [makeAd("one", 1), makeAd("two", 2)];
+    const { container } = render(<AdStrip ads={ads} />);
+    const viewport = container.querySelector(".will-change-transform")!.parentElement!;
+
+    // Vertical wheel scroll is ignored
+    fireEvent.wheel(viewport, { deltaX: 0, deltaY: 120 });
+    expect(screen.getByRole("button", { name: "Go to slide 1" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+
+    // End vertical scroll gesture, then perform horizontal two-finger swipe left
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+    fireEvent.wheel(viewport, { deltaX: 50, deltaY: 2 });
+    fireEvent.wheel(viewport, { deltaX: 60, deltaY: 1 });
+    expect(screen.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+
+    // Cooldown resets after wheel stops, allowing gentle swipe right (deltaX < 0) back to slide 1
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+    fireEvent.wheel(viewport, { deltaX: -55, deltaY: 0 });
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+    expect(screen.getByRole("button", { name: "Go to slide 1" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+  });
 });
 

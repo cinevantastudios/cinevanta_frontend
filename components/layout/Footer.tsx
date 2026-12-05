@@ -53,10 +53,10 @@ export function Footer() {
               {content.footer.contactHeading}
             </h2>
             <ul className="space-y-1.5 text-[0.9375rem] text-muted-on-ink">
-              <li>
+              <li className="break-words">
                 <a
                   href={`mailto:${site.email}`}
-                  className="transition-colors duration-150 hover:text-yellow"
+                  className="inline-flex min-h-[2.25rem] items-center break-all transition-colors duration-150 hover:text-yellow"
                 >
                   {site.email}
                 </a>
@@ -64,12 +64,12 @@ export function Footer() {
               <li>
                 <a
                   href={`tel:${site.phone}`}
-                  className="transition-colors duration-150 hover:text-yellow"
+                  className="inline-flex min-h-[2.25rem] items-center transition-colors duration-150 hover:text-yellow"
                 >
                   {site.phone}
                 </a>
               </li>
-              <li>{site.address}</li>
+              <li className="pt-0.5 break-words">{site.address}</li>
             </ul>
             <SocialLinks socials={site.socials} surface="ink" className="pt-2" />
           </div>
@@ -108,7 +108,7 @@ export function Footer() {
       {/* Giant outlined wordmark */}
       <div
         aria-hidden="true"
-        className="text-wordmark-giant w-full overflow-x-hidden pb-4 text-center md:pb-6"
+        className="text-wordmark-giant flex w-full justify-center overflow-x-hidden px-4 pb-4 text-center md:px-6 md:pb-6"
       >
         <Wordmark
           size="giant"

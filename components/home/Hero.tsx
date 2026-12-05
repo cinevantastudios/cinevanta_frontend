@@ -1,41 +1,45 @@
 "use client";
 
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
-import { Button, Container, Sticker } from "@/components/ui";
-import { HeroMedia } from "@/components/home/HeroMedia";
+import { Button, Container } from "@/components/ui";
 import { RotatingBadge } from "@/components/home/RotatingBadge";
 import { content } from "@/lib/content";
-import type { ShowreelMedia } from "@/lib/site";
-
-export interface HeroProps {
-  showreel: ShowreelMedia | null;
-}
 
 const EASE_MOVE = [0.22, 0.8, 0.2, 1] as const;
 
-export function Hero({ showreel }: HeroProps) {
+/**
+ * Primary home page hero featuring the animated expanded display headline,
+ * interactive 3D cinema camera emblem, and primary navigation CTAs.
+ */
+export function Hero() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <LazyMotion features={domAnimation}>
-      <section className="relative bg-cream pt-10 pb-14 md:pt-12 md:pb-16 lg:pt-14 lg:pb-[65px]">
+      <section className="relative bg-cream pt-10 pb-4 md:pt-12 md:pb-5 lg:pt-14 lg:pb-6">
         <Container className="relative">
+          {/* Mobile 3D cinema camera aligned top-right beside the headline */}
+          <m.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, delay: 0.48, ease: EASE_MOVE }}
+            className="absolute top-0 right-5 z-[2] lg:hidden"
+          >
+            <RotatingBadge />
+          </m.div>
+
           {/* Desktop 3D cinema camera aligned with the H1 display block */}
           <m.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.35, ease: EASE_MOVE }}
-            className="hidden lg:block lg:absolute lg:top-11 lg:right-6 lg:z-[2] xl:top-12 xl:right-8"
+            className="hidden lg:block lg:absolute lg:top-2 lg:right-6 lg:z-[2] xl:top-3 xl:right-8"
           >
             <RotatingBadge />
           </m.div>
 
           <div className="max-w-[900px] space-y-6">
-            <div>
-              <Sticker rotation={-3}>{content.hero.kicker}</Sticker>
-            </div>
-
-            <h1 className="font-display-expanded text-h1 text-ink">
+            <h1 className="font-display-expanded text-h1 pr-28 text-ink lg:pr-0">
               {content.hero.headlineLines.map((line, index) => {
                 const isOutlined = index === content.hero.outlinedLineIndex;
                 const isFirst = index === 0;
@@ -69,38 +73,29 @@ export function Hero({ showreel }: HeroProps) {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.85, ease: "easeOut" }}
-              className="flex flex-col gap-3 pt-2 md:flex-row md:items-center md:gap-4"
+              className="hero-cta-group flex flex-col gap-3 pt-2 md:flex-row md:items-center md:gap-4"
             >
-              <Button
-                href={content.hero.primaryCta.href}
-                variant="ink"
-                withArrow
-                className="w-full md:w-auto"
-              >
-                {content.hero.primaryCta.label}
-              </Button>
-              <Button
-                href={content.hero.secondaryCta.href}
-                variant="yellow"
-                withArrow
-                className="w-full md:w-auto"
-              >
-                {content.hero.secondaryCta.label}
-              </Button>
+              <div className="w-full md:w-auto">
+                <Button
+                  href={content.hero.primaryCta.href}
+                  variant="ink"
+                  withArrow
+                  className="w-full transition-[scale,transform,background-color,color,border-color]! duration-200! hover:bg-ink! active:scale-[0.98] motion-reduce:scale-100 md:w-auto"
+                >
+                  {content.hero.primaryCta.label}
+                </Button>
+              </div>
+              <div className="w-full md:w-auto">
+                <Button
+                  href={content.hero.secondaryCta.href}
+                  variant="yellow"
+                  withArrow
+                  className="w-full transition-[scale,transform,background-color,color,border-color]! duration-200! hover:border-transparent! hover:bg-yellow! active:scale-[0.98] motion-reduce:scale-100 md:w-auto"
+                >
+                  {content.hero.secondaryCta.label}
+                </Button>
+              </div>
             </m.div>
-          </div>
-
-          {/* Hero media block + mobile badge overlay */}
-          <div className="relative mt-10 md:mt-12 lg:mt-14">
-            <m.div
-              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4, delay: 0.48, ease: EASE_MOVE }}
-              className="absolute -top-6 right-4 z-[3] lg:hidden"
-            >
-              <RotatingBadge />
-            </m.div>
-            <HeroMedia showreel={showreel} />
           </div>
         </Container>
       </section>

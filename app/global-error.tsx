@@ -43,8 +43,9 @@ export default function GlobalError({
           <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
             <h1
               style={{
-                fontSize: "2rem",
+                fontSize: "clamp(1.75rem, 6vw, 2.5rem)",
                 fontWeight: 800,
+                lineHeight: 1.08,
                 letterSpacing: "-0.02em",
                 margin: 0,
                 color: themeColors.ink,

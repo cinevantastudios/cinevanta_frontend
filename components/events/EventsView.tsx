@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { EmptyState } from "@/components/ui";
 import { EventCard } from "@/components/events/EventCard";
 import { NotifyForm } from "@/components/events/NotifyForm";
@@ -29,13 +29,17 @@ export function EventsView({
   const router = useRouter();
   const [status, setStatus] = useState<EventStatus>(initialStatus);
 
+  useEffect(() => {
+    setStatus(initialStatus);
+  }, [initialStatus]);
+
   function selectStatus(nextStatus: EventStatus) {
     setStatus(nextStatus);
     router.replace(routes.eventsByStatus(nextStatus), { scroll: false });
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {/* Segmented control */}
       <div
         role="tablist"

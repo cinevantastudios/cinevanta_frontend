@@ -12,18 +12,26 @@ export interface AdSlideProps {
   index: number;
   total: number;
   isActive: boolean;
+  isClone?: boolean;
   onSlideClick: (id: string) => void;
 }
 
 /** Renders a single ad slide with protocol validation and a yellow display-title fallback on image failure. */
-export function AdSlide({ ad, index, total, isActive, onSlideClick }: AdSlideProps) {
+export function AdSlide({
+  ad,
+  index,
+  total,
+  isActive,
+  isClone = false,
+  onSlideClick,
+}: AdSlideProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   const safeLink = isSafeHref(ad.linkUrl);
   const external = safeLink && isExternalHref(ad.linkUrl);
   const linkClassName = cn(
     "relative block w-full overflow-hidden bg-yellow",
-    "aspect-[5/2] md:aspect-[8/1] min-h-[96px] max-h-[260px]",
+    "aspect-[5/2] md:aspect-[13/2] min-h-[108px] max-h-[220px]",
     "focus-visible:outline-offset-[-4px]",
   );
 
@@ -38,10 +46,10 @@ export function AdSlide({ ad, index, total, isActive, onSlideClick }: AdSlidePro
           <source media={mediaConfig.mobileMediaQuery} srcSet={ad.imageMobile} />
           <img
             src={ad.imageDesktop}
-            alt={ad.alt}
-            fetchPriority={index === 0 ? "high" : undefined}
-            loading={index === 0 ? "eager" : "lazy"}
-            decoding={index === 0 ? "sync" : "async"}
+            alt={isClone ? "" : ad.alt}
+            fetchPriority={!isClone && index === 0 ? "high" : undefined}
+            loading={!isClone && index === 0 ? "eager" : "lazy"}
+            decoding={!isClone && index === 0 ? "sync" : "async"}
             onError={() => setImageFailed(true)}
             className="h-full w-full object-cover"
             draggable={false}
@@ -50,6 +58,14 @@ export function AdSlide({ ad, index, total, isActive, onSlideClick }: AdSlidePro
       )}
     </>
   );
+
+  if (isClone) {
+    return (
+      <div aria-hidden="true" className="w-full shrink-0 grow-0 basis-full">
+        <div className={linkClassName}>{slideContent}</div>
+      </div>
+    );
+  }
 
   return (
     <div

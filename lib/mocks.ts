@@ -1,5 +1,5 @@
 import { getEnvMockAdsMode, getEnvMockEventsMode } from "@/lib/env";
-import { displayLimits, routes, site, themeColors } from "@/lib/site";
+import { displayLimits, routes, site } from "@/lib/site";
 import type { Ad, EventItem, EventStatus, WorkCategory, WorkItem, WorkResponse } from "@/types/api";
 
 interface SvgPlaceholderOptions {
@@ -50,26 +50,17 @@ export function createSvgDataUri({
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
+/**
+ * Editorial showcase banners served from `public/images/banners/`.
+ * Desktop assets are composed at 1920x300 and mobile assets at 750x300 to match
+ * the exact aspect-ratio contract of `AdSlide` without triggering layout shift.
+ */
 const ALL_MOCK_ADS: Ad[] = [
   {
     id: "ad-mock-1",
     title: "Celebrity Cricket Cup — Ekana International Stadium, Lucknow",
-    imageDesktop: createSvgDataUri({
-      width: 1920,
-      height: 240,
-      background: themeColors.yellow,
-      foreground: themeColors.ink,
-      title: "CELEBRITY CRICKET CUP • LUCKNOW",
-      subtitle: "EKANA INTERNATIONAL STADIUM • SUNIEL SHETTY, SONU SOOD & RAVI KISHAN",
-    }),
-    imageMobile: createSvgDataUri({
-      width: 750,
-      height: 300,
-      background: themeColors.yellow,
-      foreground: themeColors.ink,
-      title: "CELEBRITY CRICKET CUP",
-      subtitle: "EKANA STADIUM, LUCKNOW • T20 SHOWCASE",
-    }),
+    imageDesktop: "/images/banners/cricket-desktop.png",
+    imageMobile: "/images/banners/cricket-mobile.png",
     alt: `Promotional banner for Celebrity Cricket Cup Lucknow by ${site.name}`,
     linkUrl: routes.eventsByStatus("past"),
     label: "Featured showcase",
@@ -80,24 +71,8 @@ const ALL_MOCK_ADS: Ad[] = [
   {
     id: "ad-mock-2",
     title: "Kutumb: The Family — Feature Film Directed by Amit Shree Yadav",
-    imageDesktop: createSvgDataUri({
-      width: 1920,
-      height: 240,
-      background: themeColors.ink,
-      foreground: themeColors.cream,
-      accent: themeColors.yellow,
-      title: "KUTUMB: THE FAMILY • FEATURE FILM",
-      subtitle: "STARRING ALOK NATH & RAJPAL YADAV • OFFICIAL RELEASE ON T-SERIES",
-    }),
-    imageMobile: createSvgDataUri({
-      width: 750,
-      height: 300,
-      background: themeColors.ink,
-      foreground: themeColors.cream,
-      accent: themeColors.yellow,
-      title: "KUTUMB: THE FAMILY",
-      subtitle: "ALOK NATH & RAJPAL YADAV • T-SERIES",
-    }),
+    imageDesktop: "/images/banners/kutumb-desktop.png",
+    imageMobile: "/images/banners/kutumb-mobile.png",
     alt: `Promotional banner for Kutumb: The Family by ${site.name}`,
     linkUrl: routes.workByCategory("film"),
     label: "Featured film",
@@ -108,22 +83,8 @@ const ALL_MOCK_ADS: Ad[] = [
   {
     id: "ad-mock-3",
     title: "Mr. & Miss UP — Regional Fashion & Talent Discovery Platform",
-    imageDesktop: createSvgDataUri({
-      width: 1920,
-      height: 240,
-      background: themeColors.sand,
-      foreground: themeColors.ink,
-      title: "MR. & MISS UP • TALENT PLATFORM",
-      subtitle: "FASHION RUNWAY, PAGEANT & ACTOR MENTORSHIP • UTTAR PRADESH",
-    }),
-    imageMobile: createSvgDataUri({
-      width: 750,
-      height: 300,
-      background: themeColors.sand,
-      foreground: themeColors.ink,
-      title: "MR. & MISS UP",
-      subtitle: "REGIONAL FASHION & TALENT PLATFORM",
-    }),
+    imageDesktop: "/images/banners/fashion-desktop.png",
+    imageMobile: "/images/banners/fashion-mobile.png",
     alt: `Promotional banner for Mr. & Miss UP by ${site.name}`,
     linkUrl: routes.workByCategory("fashion"),
     label: "Talent platform",
@@ -136,26 +97,22 @@ const ALL_MOCK_ADS: Ad[] = [
 const ALL_MOCK_EVENTS: EventItem[] = [
   {
     id: "evt-upcoming-1",
-    slug: "celebrity-cricket-cup-next-edition",
-    title: "Celebrity Cricket Cup — Next Edition Showcase",
+    slug: "cinevanta-live-showcase-mock",
+    title: "Cinevanta Live Showcase — Mock Event",
     date: "2027-06-15T18:30:00+05:30",
-    venue: "Ekana International Cricket Stadium, Lucknow",
-    city: "Lucknow",
-    posterUrl: "https://i.ytimg.com/vi/mOokta31Fmk/hqdefault.jpg",
-    summary:
-      "Star-studded T20 exhibition celebrity cricket clash bringing Bollywood icons and regional cinema stars back to the stadium pitch. Register for early ticket and hospitality alerts.",
-    status: "upcoming",
-  },
-  {
-    id: "evt-upcoming-2",
-    slug: "mr-and-miss-up-talent-auditions",
-    title: "Mr. & Miss UP — State Auditions & Grand Finale",
-    date: "2027-09-20T19:00:00+05:30",
-    venue: "Delhi NCR & Lucknow Audition Circuit",
+    venue: "Delhi NCR — Venue TBA",
     city: site.locality,
-    posterUrl: "https://i.ytimg.com/vi/7E4XKa8z1MQ/hqdefault.jpg",
+    posterUrl: createSvgDataUri({
+      width: 800,
+      height: 1000,
+      background: "#15110E",
+      foreground: "#FFC93C",
+      accent: "#FFF6E3",
+      title: "UPCOMING SHOWCASE",
+      subtitle: "MOCK EVENT • DESIGN PLACEHOLDER",
+    }),
     summary:
-      "Regional runway pageant, modeling showcase, and acting talent hunt mentored and judged by director Amit Shree Yadav to cast fresh faces from Uttar Pradesh and North India.",
+      "Design placeholder for an upcoming studio event. Official dates, venue, and registration details will be announced here soon.",
     status: "upcoming",
   },
   {

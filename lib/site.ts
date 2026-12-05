@@ -79,6 +79,23 @@ export interface SocialLink {
   href: string;
 }
 
+/** Studio collaborator credit entry rendered in the home and about Partners marquee. */
+export interface PartnerCredit {
+  name: string;
+  credit: string;
+  year: string;
+  href: string;
+}
+
+/** Editable client or collaborator review rendered inside the Partners & Reviews showcase panel. */
+export interface ClientReview {
+  quote: string;
+  author: string;
+  role: string;
+  project: string;
+  rating: number;
+}
+
 /** Optional hero showreel video and poster configuration. */
 export interface ShowreelMedia {
   videoUrl: string;
@@ -111,7 +128,8 @@ export interface SiteConfig {
   url: string;
   showreel: ShowreelMedia | null;
   socials: SocialLink[];
-  partners: string[];
+  partners: PartnerCredit[];
+  reviews: ClientReview[];
 }
 
 const STUDIO_NAME = "Cinevanta Studios";
@@ -159,12 +177,104 @@ export const site: SiteConfig = {
     { label: "X", href: "#" },
   ],
   partners: [
-    "T-Series",
-    "Pocket Films",
-    "BookMyShow",
-    "Shyam Entertainments",
-    "Navlam Film Productions",
-    "Prizm Production",
+    {
+      name: "T-Series",
+      credit: "Kutumb",
+      year: "2017",
+      href: routes.workByCategory("film"),
+    },
+    {
+      name: "Pocket Films",
+      credit: "Gannu",
+      year: "2021",
+      href: routes.workByCategory("film"),
+    },
+    {
+      name: "BookMyShow",
+      credit: "Ekana Stadium",
+      year: "2018",
+      href: routes.eventsByStatus("past"),
+    },
+    {
+      name: "Shyam Entertainments",
+      credit: "Feature Unit",
+      year: "2017",
+      href: routes.workByCategory("film"),
+    },
+    {
+      name: "Navlam Film Productions",
+      credit: "Short Film Unit",
+      year: "2021",
+      href: routes.workByCategory("film"),
+    },
+    {
+      name: "Prizm Production",
+      credit: "Aftermovie Capture",
+      year: "2018",
+      href: routes.eventsByStatus("past"),
+    },
+    {
+      name: "Cherry Films",
+      credit: "Campaign Promos",
+      year: "2018",
+      href: routes.workByCategory("advertising"),
+    },
+    {
+      name: "Bharat Samachar",
+      credit: "Broadcast Coverage",
+      year: "2018",
+      href: routes.workByCategory("corporate"),
+    },
+    {
+      name: "Ekana Stadium",
+      credit: "50K Live Venue",
+      year: "2018",
+      href: routes.eventsByStatus("past"),
+    },
+    {
+      name: "Times of India",
+      credit: "Film Coverage",
+      year: "2017",
+      href: routes.workByCategory("film"),
+    },
+    {
+      name: "Bollywood Hungama",
+      credit: "Press Feature",
+      year: "2017",
+      href: routes.workByCategory("film"),
+    },
+    {
+      name: "Deccan Chronicle",
+      credit: "Director Interview",
+      year: "2017",
+      href: routes.about,
+    },
+  ],
+  reviews: [
+    {
+      quote:
+        "From screenplay to final theatrical masters, the direction and on-set discipline kept every schedule tight and every emotional beat intact.",
+      author: "Production Desk",
+      role: "Feature Film Partner",
+      project: "Kutumb · 2017",
+      rating: 5,
+    },
+    {
+      quote:
+        "Managing celebrity rosters, stadium cameras, and a 50,000-seat arena crowd without a single hiccup showed real command of live scale.",
+      author: "Event Operations",
+      role: "Live Stadium Partner",
+      project: "Celebrity Cricket Cup",
+      rating: 5,
+    },
+    {
+      quote:
+        "Sharp storytelling paired with clean post-production and sound craft—delivered festival-ready masters ahead of our digital release window.",
+      author: "Distribution Partner",
+      role: "Short Film Release",
+      project: "Gannu · 2021",
+      rating: 5,
+    },
   ],
 };
 

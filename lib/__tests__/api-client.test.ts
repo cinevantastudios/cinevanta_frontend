@@ -42,7 +42,7 @@ describe("lib/api", () => {
   it("returns mock events by status and empty list when NEXT_PUBLIC_MOCK_EVENTS=none", async () => {
     const upcoming = await getEvents("upcoming");
     const past = await getEvents("past");
-    expect(upcoming).toHaveLength(2);
+    expect(upcoming).toHaveLength(1);
     expect(past).toHaveLength(3);
 
     process.env.NEXT_PUBLIC_MOCK_EVENTS = "none";

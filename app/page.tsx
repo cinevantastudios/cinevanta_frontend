@@ -5,10 +5,12 @@ import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { Partners } from "@/components/home/Partners";
 import { Services } from "@/components/home/Services";
+import { ShowreelSection } from "@/components/home/ShowreelSection";
 import { WorkPreview } from "@/components/home/WorkPreview";
 import { JsonLd, buildOrganizationJsonLd } from "@/components/seo/JsonLd";
 import { getAds, getEvents, getWork } from "@/lib/api-client";
-import { displayLimits, site } from "@/lib/site";
+import { showreelVideos } from "@/lib/content";
+import { displayLimits } from "@/lib/site";
 
 /** Revalidate home page every 60s (matches PAGE_REVALIDATE_SECONDS in cache_logics/revalidation-cache.ts). */
 export const revalidate = 60;
@@ -33,7 +35,8 @@ export default async function HomePage() {
       {/* Navbar provides the persistent top 3px divider directly above the ad strip. */}
       <AdStrip ads={ads} renderedAtIso={renderedAtIso} className="border-t-0" />
       <main id="main-content">
-        <Hero showreel={site.showreel} />
+        <Hero />
+        <ShowreelSection videos={showreelVideos} />
         <Marquee />
         <Services />
         <WorkPreview items={work.items} />

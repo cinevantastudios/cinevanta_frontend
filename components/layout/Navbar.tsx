@@ -93,17 +93,22 @@ export function Navbar({ nextEvent = null }: NavbarProps) {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-[40px] items-center text-ink",
-                    "transition-transform duration-200 ease-[var(--ease-move)]",
-                    "hover:-translate-y-0.5 hover:rotate-[1deg]",
-                    "focus-visible:-translate-y-0.5 focus-visible:rotate-[1deg]",
-                    "motion-reduce:transform-none",
+                    "group inline-flex min-h-[40px] items-center text-ink",
                     isActive
                       ? "text-[15.5px] font-semibold"
                       : "text-[13.5px] font-medium",
                   )}
                 >
-                  {item.label}
+                  <span
+                    className={cn(
+                      "inline-block transition-transform duration-200 ease-[var(--ease-move)]",
+                      "group-hover:-translate-y-0.5 group-hover:rotate-[1deg]",
+                      "group-focus-visible:-translate-y-0.5 group-focus-visible:rotate-[1deg]",
+                      "motion-reduce:transform-none",
+                    )}
+                  >
+                    {item.label}
+                  </span>
                 </Link>
               );
             })}
@@ -115,7 +120,9 @@ export function Navbar({ nextEvent = null }: NavbarProps) {
               eventTitle={nextEvent?.title}
               hrefFallback={routes.events}
               variant="yellow"
+              bordered
               label={content.nav.registerLabel}
+              className="min-w-[98px]"
             />
           </div>
 

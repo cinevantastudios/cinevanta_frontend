@@ -152,7 +152,7 @@ export function WorkGrid({
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <WorkFilters activeCategory={category} onSelect={handleSelectCategory} />
 
       <div role="status" aria-live="polite" className="sr-only">
@@ -178,18 +178,18 @@ export function WorkGrid({
       ) : null}
 
       {loading ? (
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {[0, 1, 2].map((idx) => (
             <div
               key={idx}
               aria-hidden="true"
-              className="animate-skeleton aspect-[4/5] rounded-frame bg-sand md:h-[25rem]"
+              className="animate-skeleton aspect-[4/5] rounded-frame bg-sand md:h-[22rem]"
             />
           ))}
         </div>
       ) : items.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
             {items.map((item, idx) => (
               <WorkFrame key={item.id} item={item} index={idx} onSelect={setSelected} />
             ))}

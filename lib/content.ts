@@ -38,6 +38,45 @@ export interface AboutCraftPillar {
   tone: "yellow" | "cream" | "ink";
 }
 
+/** Single video entry rendered in the home page Showreel section and lightbox modal. */
+export interface ShowreelVideo {
+  title: string;
+  youtubeId: string;
+  poster: string;
+  duration: string;
+}
+
+/**
+ * Editable video catalog for the home page Showreel section.
+ * Index 0 is the featured main video on the left; items 1+ populate the vertical reel list on the right.
+ */
+export const showreelVideos: readonly ShowreelVideo[] = [
+  {
+    title: "Cinevanta Studios Showcase",
+    youtubeId: "PUoXll37KB4",
+    poster: "https://i.ytimg.com/vi/PUoXll37KB4/hqdefault.jpg",
+    duration: "01:02",
+  },
+  {
+    title: "Trailers",
+    youtubeId: "xSPEC6QVCM8",
+    poster: "https://i.ytimg.com/vi/xSPEC6QVCM8/hqdefault.jpg",
+    duration: "01:48",
+  },
+  {
+    title: "Ad Films",
+    youtubeId: "rlwyqTEnh1w",
+    poster: "https://i.ytimg.com/vi/rlwyqTEnh1w/hqdefault.jpg",
+    duration: "01:12",
+  },
+  {
+    title: "Event Highlights",
+    youtubeId: "mOokta31Fmk",
+    poster: "https://i.ytimg.com/vi/mOokta31Fmk/hqdefault.jpg",
+    duration: "02:05",
+  },
+];
+
 /** Single source of truth for work category display labels, reused across filters, cards, and dialogs. */
 const WORK_CATEGORY_LABELS: Record<WorkCategory, string> = {
   film: "Film",
@@ -79,7 +118,7 @@ export const content = {
     mobileDialogLabel: "Site navigation",
     mobileNavLabel: "Mobile navigation",
     links: PRIMARY_NAV_LINKS,
-    registerLabel: "Register",
+    registerLabel: "Sign In",
     openMenuLabel: "Open menu",
     closeMenuLabel: "Close menu",
   },
@@ -109,6 +148,18 @@ export const content = {
     playShowreelLabel: "Play showreel",
     muteLabel: "Mute video",
     unmuteLabel: "Unmute video",
+  },
+  showreel: {
+    eyebrow: "Showreel",
+    carouselLabel: "Up next reels",
+    upNextHeading: "Up next",
+    nowPlayingLabel: "Now playing",
+    scrollUpLabel: "Scroll reels up",
+    scrollDownLabel: "Scroll reels down",
+    playVideoAriaLabel: (title: string, duration: string) => `Play ${title} (${duration})`,
+    invalidVideoMessage:
+      "This video could not be loaded right now. Try another reel or visit our work page.",
+    placeholderLabel: "[SHOWREEL STILL]",
   },
   marquee: {
     items: ["Film", "Advertising", "Live events", "Fashion", "Talent", "Corporate"],
@@ -333,7 +384,11 @@ export const content = {
     ],
   },
   partners: {
-    label: "Worked with",
+    label: "Reviews & partners",
+    headingPrimary: "Words that",
+    headingOutlined: "speak.",
+    reviewsRegionLabel: "Client and collaborator reviews",
+    marqueeRegionLabel: "Studios, platforms and media collaborators",
   },
   cta: {
     heading: "Got a story, a brand or a stage?",

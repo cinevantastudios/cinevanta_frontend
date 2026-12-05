@@ -62,8 +62,12 @@ describe("Global layout & registration flow", () => {
     expect(workLink.className).not.toContain("shadow");
     expect(workLink.className).toContain("text-[15.5px]");
 
-    const registerLink = screen.getByRole("link", { name: "Register" });
-    expect(registerLink).toHaveAttribute("href", "/events");
+    const signInLink = screen.getByRole("link", { name: "Sign In" });
+    expect(signInLink).toHaveAttribute("href", "/events");
+    expect(signInLink.className).toContain("border-2");
+    expect(signInLink.className).toContain("border-ink");
+    expect(signInLink.className).toContain("cursor-pointer");
+    expect(signInLink.className).toContain("min-w-[98px]");
 
     const homeLinks = screen.getAllByRole("link", { name: "Home" });
     expect(homeLinks).toHaveLength(1);
@@ -194,6 +198,8 @@ describe("Global layout & registration flow", () => {
     const giantWordmarkWrapper = container.querySelector("footer > div[aria-hidden='true']");
     expect(giantWordmarkWrapper).toBeInTheDocument();
     expect(giantWordmarkWrapper).not.toHaveStyle({ height: "0.8em" });
+    expect(giantWordmarkWrapper).toHaveTextContent(site.wordmark);
+    expect(giantWordmarkWrapper?.querySelector("img")).toBeNull();
   });
 });
 

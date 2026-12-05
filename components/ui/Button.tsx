@@ -7,6 +7,8 @@ export type ButtonVariant = "ink" | "yellow" | "outline";
 
 interface ButtonBaseProps {
   variant?: ButtonVariant;
+  hoverVariant?: "default" | "yellow";
+  bordered?: boolean;
   withArrow?: boolean;
   loading?: boolean;
   fullWidth?: boolean;
@@ -50,15 +52,20 @@ export function ArrowRightIcon({ className }: { className?: string }) {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  ink: "bg-ink text-cream border-2 border-ink hover:bg-yellow hover:text-ink",
-  yellow: "bg-yellow text-ink border-2 border-transparent hover:bg-ink hover:text-cream hover:border-ink",
-  outline: "bg-transparent text-ink border-2 border-ink hover:bg-ink hover:text-cream",
+  ink: "bg-ink text-cream border-2 border-ink",
+  yellow: "bg-yellow text-ink border-2 hover:bg-[#F2B728]",
+  outline: "bg-transparent text-ink border-2 border-ink hover:bg-sand hover:text-ink",
+};
+
+const inkHoverClasses: Record<NonNullable<ButtonBaseProps["hoverVariant"]>, string> = {
+  default: "hover:bg-[#28221D]",
+  yellow: "hover:text-ink focus-visible:text-ink",
 };
 
 const iconCircleClasses: Record<ButtonVariant, string> = {
-  ink: "bg-yellow text-ink group-hover:bg-ink group-hover:text-yellow",
-  yellow: "bg-ink text-yellow group-hover:bg-yellow group-hover:text-ink",
-  outline: "bg-ink text-cream group-hover:bg-yellow group-hover:text-ink",
+  ink: "bg-yellow text-ink",
+  yellow: "bg-ink text-yellow",
+  outline: "bg-ink text-cream group-hover:text-yellow",
 };
 
 /**
@@ -68,6 +75,8 @@ const iconCircleClasses: Record<ButtonVariant, string> = {
 export function Button(props: ButtonProps) {
   const {
     variant = "ink",
+    hoverVariant = "default",
+    bordered = false,
     withArrow = false,
     loading = false,
     fullWidth = false,
@@ -76,29 +85,42 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const showTrailingCircle = withArrow && !loading;
+  const hasYellowSwipe = variant === "ink" && hoverVariant === "yellow";
 
   const baseClasses = cn(
-    "group inline-flex min-h-[40px] items-center justify-center gap-3 rounded-pill text-[12.6px] font-semibold leading-none select-none",
-    "transition-[background-color,color,border-color] duration-200 ease-[var(--ease-move)]",
+    "group relative inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-pill text-[12.6px] font-semibold leading-none select-none",
+    hasYellowSwipe
+      ? "transition-colors duration-200 ease-out"
+      : "transition-[background-color,color,border-color] duration-150 ease-out",
     "disabled:pointer-events-none disabled:opacity-55",
-    showTrailingCircle ? "py-[12.5px] pl-6 pr-[12.5px]" : "px-6 py-[12.5px]",
+    showTrailingCircle ? "py-[7px] pl-6 pr-[9px]" : "px-6 py-[12.5px]",
     variantClasses[variant],
+    variant === "ink" && inkHoverClasses[hoverVariant],
+    variant === "yellow" && (bordered ? "border-ink" : "border-transparent hover:border-ink"),
     fullWidth && "w-full",
     className,
   );
 
   const contentNode = (
     <>
-      {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-      <span>{children}</span>
+      {hasYellowSwipe ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-yellow transition-transform duration-200 ease-[var(--ease-move)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+        />
+      ) : null}
+      {loading ? <Loader2 className="relative z-[1] h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+      <span className="relative z-[1]">{children}</span>
       {showTrailingCircle ? (
         <span
           aria-hidden="true"
           className={cn(
-            "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full",
-            "transition-[transform,background-color,color] duration-200 ease-[var(--ease-move)]",
+            "relative z-[1] inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full",
+            "transition-[transform,background-color,color] duration-150 ease-out",
             "group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] motion-reduce:transform-none",
             iconCircleClasses[variant],
+            hasYellowSwipe &&
+              "group-hover:bg-ink group-hover:text-yellow group-focus-visible:bg-ink group-focus-visible:text-yellow",
           )}
         >
           <ArrowRightIcon />
@@ -112,6 +134,8 @@ export function Button(props: ButtonProps) {
       href,
       external,
       variant: _variant,
+      hoverVariant: _hoverVariant,
+      bordered: _bordered,
       withArrow: _withArrow,
       loading: _loading,
       fullWidth: _fullWidth,
@@ -140,6 +164,8 @@ export function Button(props: ButtonProps) {
 
   const {
     variant: _variant,
+    hoverVariant: _hoverVariant,
+    bordered: _bordered,
     withArrow: _withArrow,
     loading: _loading,
     fullWidth: _fullWidth,

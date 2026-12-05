@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Section, SectionHeading } from "@/components/ui";
+import { Container, SectionHeading, StickerLink } from "@/components/ui";
 import { NotifyForm } from "@/components/events/NotifyForm";
 import { TicketCard } from "@/components/home/TicketCard";
 import { content } from "@/lib/content";
@@ -17,15 +17,24 @@ export function EventsSection({ upcomingEvents, pastEvents }: EventsSectionProps
   const visiblePast = pastEvents.slice(0, displayLimits.homePastEventsCount);
 
   return (
-    <Section id="events" tone="ink" aria-labelledby="events-heading">
-      <Container className="space-y-10 md:space-y-12">
+    <section
+      id="events"
+      data-surface="ink"
+      aria-labelledby="events-heading"
+      className="bg-ink py-11 text-cream md:py-14 lg:py-16"
+    >
+      <Container className="space-y-8 md:space-y-10">
         <SectionHeading
           id="events-heading"
           title={content.events.heading}
-          sticker={content.events.sticker}
+          action={
+            <StickerLink href={routes.events} borderTone="white">
+              {content.events.seeAll}
+            </StickerLink>
+          }
         />
 
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Upcoming event ticket OR inline empty state */}
           <div className="lg:col-span-7">
             {nextEvent ? (
@@ -46,7 +55,7 @@ export function EventsSection({ upcomingEvents, pastEvents }: EventsSectionProps
           </div>
 
           {/* Past events list */}
-          <div className="space-y-5 lg:col-span-5">
+          <div className="space-y-4 lg:col-span-5">
             <h3 className="font-display-expanded text-[1.375rem] text-cream md:text-[1.5rem]">
               {content.events.pastHeading}
             </h3>
@@ -58,7 +67,7 @@ export function EventsSection({ upcomingEvents, pastEvents }: EventsSectionProps
                   return (
                     <li
                       key={event.id}
-                      className="flex items-baseline justify-between gap-4 py-5"
+                      className="flex items-baseline justify-between gap-4 py-4"
                     >
                       <div className="space-y-1">
                         <p className="font-display-expanded text-[1.25rem] leading-tight text-cream md:text-[1.5rem]">
@@ -83,19 +92,10 @@ export function EventsSection({ upcomingEvents, pastEvents }: EventsSectionProps
                 {content.events.emptyPast}
               </p>
             )}
-
-            <div className="pt-1">
-              <Link
-                href={routes.events}
-                className="inline-flex min-h-[2.75rem] items-center text-[0.9375rem] font-semibold text-cream underline decoration-2 underline-offset-[6px] transition-colors duration-150 hover:text-yellow"
-              >
-                {content.events.seeAll}
-              </Link>
-            </div>
           </div>
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }
 

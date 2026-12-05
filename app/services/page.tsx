@@ -68,15 +68,19 @@ export default function ServicesPage() {
               <Link
                 key={service.id}
                 href={routes.serviceAnchor(service.id)}
-                className={cn(
-                  "inline-flex min-h-[2.75rem] items-center rounded-pill border-2 border-ink bg-white px-5 py-2 text-[0.875rem] font-semibold text-ink",
-                  "transition-[background-color,transform] duration-200 ease-[var(--ease-move)]",
-                  "hover:-translate-y-0.5 hover:rotate-[0.6deg] hover:bg-yellow",
-                  "focus-visible:-translate-y-0.5 focus-visible:rotate-[0.6deg]",
-                  "motion-reduce:transform-none",
-                )}
+                className="group inline-flex min-h-[2.75rem] items-center rounded-pill"
               >
-                {service.title}
+                <span
+                  className={cn(
+                    "inline-flex min-h-[2.75rem] items-center rounded-pill border-2 border-ink bg-white px-5 py-2 text-[0.875rem] font-semibold text-ink",
+                    "transition-[background-color,transform] duration-200 ease-[var(--ease-move)]",
+                    "group-hover:-translate-y-0.5 group-hover:rotate-[0.6deg] group-hover:bg-yellow",
+                    "group-focus-visible:-translate-y-0.5 group-focus-visible:rotate-[0.6deg]",
+                    "motion-reduce:transform-none",
+                  )}
+                >
+                  {service.title}
+                </span>
               </Link>
             ))}
           </nav>
@@ -213,10 +217,7 @@ export default function ServicesPage() {
                         href={service.enquiryHref}
                         variant={isInk ? "yellow" : "ink"}
                         withArrow
-                        className={cn(
-                          "w-full sm:w-auto",
-                          isInk && "hover:border-cream",
-                        )}
+                        className="w-full sm:w-auto"
                       >
                         {content.services.enquireCta}
                       </Button>
@@ -226,7 +227,7 @@ export default function ServicesPage() {
                         className={cn(
                           "w-full sm:w-auto",
                           isInk &&
-                            "border-2 border-cream bg-transparent text-cream hover:bg-cream hover:text-ink",
+                            "border-2 border-cream! bg-transparent! text-cream! hover:bg-cream! hover:text-ink!",
                         )}
                       >
                         {content.services.viewWorkCta}
@@ -349,7 +350,7 @@ export default function ServicesPage() {
                       href={group.href}
                       variant={isHighlighted ? "ink" : "yellow"}
                       withArrow
-                      className={cn(!isHighlighted && "hover:border-cream")}
+                      className={cn(!isHighlighted && "hover:border-cream!")}
                     >
                       {group.ctaLabel}
                     </Button>

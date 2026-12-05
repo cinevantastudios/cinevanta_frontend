@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Section } from "@/components/ui";
+import { Container } from "@/components/ui";
 import type { WorkFilterValue } from "@/components/work/WorkFilters";
 import { WorkGrid } from "@/components/work/WorkGrid";
 import { getWork } from "@/lib/api-client";
@@ -42,9 +42,9 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
 
   return (
     <main id="main-content">
-      <Section tone="cream" className="pt-12 pb-16 md:pt-16 lg:pt-20">
-        <Container className="space-y-10">
-          <div className="max-w-[65ch] space-y-4">
+      <section className="bg-cream py-10 text-ink md:py-12 lg:py-14">
+        <Container className="space-y-8">
+          <div className="max-w-[65ch] space-y-2.5">
             <h1 className="font-display-expanded text-h1 text-ink">
               {content.work.pageTitle}
             </h1>
@@ -57,7 +57,7 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
             initialTotal={initialWork.total}
           />
         </Container>
-      </Section>
+      </section>
     </main>
   );
 }

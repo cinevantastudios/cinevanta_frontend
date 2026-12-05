@@ -114,7 +114,7 @@ describe("EnquiryForm & Phase 5 pages", () => {
     );
 
     expect(
-      screen.getByText("Celebrity Cricket Cup — Next Edition Showcase"),
+      screen.getByText("Cinevanta Live Showcase — Mock Event"),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: "Past" }));
     expect(

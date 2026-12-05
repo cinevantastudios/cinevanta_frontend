@@ -17,16 +17,16 @@ export function TicketCard({
   const { day, monthYear, time } = formatEventDateParts(event.date);
 
   return (
-    <article
-      className={cn(
-        "relative flex w-full max-w-[47.5rem] flex-col overflow-hidden rounded-card border-2 border-ink bg-yellow text-ink",
-        "sm:flex-row sm:-rotate-[1.5deg]",
-        "transition-transform duration-[250ms] ease-[var(--ease-move)]",
-        "sm:hover:-translate-y-1 sm:hover:-rotate-[0.5deg] motion-reduce:transform-none",
-        className,
-      )}
-    >
-      {/* Left main ticket body */}
+    <div className={cn("group/ticket w-full max-w-[47.5rem] cursor-pointer", className)}>
+      <article
+        className={cn(
+          "relative flex w-full flex-col overflow-hidden rounded-card border-2 border-ink bg-yellow text-ink",
+          "sm:flex-row sm:-rotate-[1.5deg]",
+          "transition-transform duration-[250ms] ease-[var(--ease-move)]",
+          "sm:group-hover/ticket:-translate-y-1 sm:group-hover/ticket:-rotate-[0.5deg] motion-reduce:transform-none",
+        )}
+      >
+        {/* Left main ticket body */}
       <div className="flex flex-1 flex-col justify-between gap-5 p-7 sm:p-9">
         <div className="space-y-2">
           <span className="font-meta inline-block text-ink">
@@ -75,12 +75,14 @@ export function TicketCard({
           eventId={event.id}
           eventTitle={event.title}
           variant="ink"
+          hoverVariant="yellow"
           label={content.events.registerLabel}
           fullWidth
           className="sm:w-auto"
         />
       </div>
-    </article>
+      </article>
+    </div>
   );
 }
 

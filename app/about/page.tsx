@@ -94,30 +94,32 @@ export default function AboutPage() {
                 <RotatingBadge />
               </div>
 
-              <div className="overflow-hidden rounded-frame border-2 border-ink bg-white p-3 transition-transform duration-[250ms] ease-[var(--ease-move)] xs:rotate-[1.5deg] hover:rotate-0 motion-reduce:transform-none">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px] border-2 border-ink bg-ink">
-                  {content.about.studioStillImage ? (
-                    <SafeImage
-                      src={content.about.studioStillImage}
-                      alt={content.about.studioStillLabel}
-                      fill
-                      sizes={mediaConfig.gridCardSizes}
-                      className="object-cover"
-                      fallbackLabel={content.about.studioStillLabel}
-                      fallbackTone="ink"
-                      fallbackRatio="4/5"
-                    />
-                  ) : (
-                    <Placeholder
-                      tone="ink"
-                      ratio="4/5"
-                      label={content.about.studioStillLabel}
-                    />
-                  )}
-                </div>
-                <div className="flex items-center justify-between px-2 pt-3 pb-1">
-                  <span className="font-meta text-ink">{content.about.studioStillMeta}</span>
-                  <span className="inline-block h-2.5 w-2.5 rounded-full border border-ink bg-yellow" />
+              <div className="group">
+                <div className="overflow-hidden rounded-frame border-2 border-ink bg-white p-3 transition-transform duration-[250ms] ease-[var(--ease-move)] xs:rotate-[1.5deg] group-hover:rotate-0 motion-reduce:transform-none">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px] border-2 border-ink bg-ink">
+                    {content.about.studioStillImage ? (
+                      <SafeImage
+                        src={content.about.studioStillImage}
+                        alt={content.about.studioStillLabel}
+                        fill
+                        sizes={mediaConfig.gridCardSizes}
+                        className="object-cover"
+                        fallbackLabel={content.about.studioStillLabel}
+                        fallbackTone="ink"
+                        fallbackRatio="4/5"
+                      />
+                    ) : (
+                      <Placeholder
+                        tone="ink"
+                        ratio="4/5"
+                        label={content.about.studioStillLabel}
+                      />
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between px-2 pt-3 pb-1">
+                    <span className="font-meta text-ink">{content.about.studioStillMeta}</span>
+                    <span className="inline-block h-2.5 w-2.5 rounded-full border border-ink bg-yellow" />
+                  </div>
                 </div>
               </div>
             </div>

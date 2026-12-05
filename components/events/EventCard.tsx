@@ -61,6 +61,7 @@ export function EventCard({ event }: EventCardProps) {
           eventId={event.id}
           eventTitle={event.title}
           variant="ink"
+          hoverVariant="yellow"
           label={content.events.registerLabel}
           withArrow
           fullWidth

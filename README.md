@@ -64,8 +64,41 @@ Public read endpoints use `next: { revalidate: 60 }`, validate every response wi
 ## Editing copy & studio details
 
 All user-facing copy lives in two files:
-- `lib/site.ts` — Studio name, contact details, showreel video/poster, social links (empty `href` entries are hidden automatically), and partners list (empty array hides the Partners strip).
-- `lib/content.ts` — All page headings, descriptions, button labels, placeholders, and validation messages.
+- `lib/site.ts` — Studio name, contact details, showreel video/poster, social links (empty `href` entries are hidden automatically), reviews, and partners list (empty array hides the Partners strip).
+- `lib/content.ts` — All page headings, descriptions, showreel videos (`showreelVideos`), button labels, placeholders, and validation messages.
+
+## Updating hero ad banners
+
+The home-page promotional strip (`components/ads/AdStrip.tsx` & `AdSlide.tsx`) renders responsive desktop and mobile banners inside a fixed aspect-ratio slot (`aspect-[5/2] md:aspect-[13/2] min-h-[108px] max-h-[220px]`). Following the specs below lets you swap banners anytime without shifting surrounding UI.
+
+### 1. Design specifications (Canva / Figma / Photoshop)
+
+| Variant | Exact Size | Safe Area |
+| --- | --- | --- |
+| **Desktop (`imageDesktop`)** | `1920 × 300 px` | Keep key text & CTAs inside `110 px` left/right margins (clears carousel prev/next arrows and pause button) and the centered `212 px` vertical band (prevents cropping on ultrawide displays). |
+| **Mobile (`imageMobile`)** | `750 × 300 px` | Keep text inside `30 px` horizontal and `24 px` vertical margins. |
+
+- **Brand palette:** Yellow `#FFC93C`, Ink `#15110E`, Cream `#FFF6E3`, Sand `#FFE7B0`
+- **Brand fonts:** `Archivo` (Bold / Expanded display) and `DM Mono` (uppercase labels/metadata)
+- **Export format:** PNG, JPG, or WebP (keep file sizes compact for fast LCP on slide 1)
+
+### 2. How to update banners
+
+- **Option A — Static / Mock mode (`NEXT_PUBLIC_USE_MOCKS=true`):**
+  1. Design and export desktop (`1920×300`) and mobile (`750×300`) images from Canva or any editor.
+  2. Replace the existing files in `public/images/banners/` using the same filenames (`cricket-desktop.png`, `cricket-mobile.png`, `kutumb-desktop.png`, `kutumb-mobile.png`, `fashion-desktop.png`, `fashion-mobile.png`), **or** add new files and update `ALL_MOCK_ADS` in `lib/mocks.ts` (`imageDesktop`, `imageMobile`, `title`, `alt`, `linkUrl`, `startsAt`, `endsAt`, `priority`).
+- **Option B — Production / Backend CMS (`NEXT_PUBLIC_USE_MOCKS=false`):**
+  1. `getAds()` in `lib/api-client.ts` reads live banners directly from `GET /api/ads`.
+  2. Export from Canva and upload both desktop & mobile variants via your backend admin/CMS — no frontend code change or redeploy is needed.
+  3. Ensure the media/CDN domain is listed in `NEXT_PUBLIC_IMAGE_HOSTS`.
+- **Option C — Editable Canva templates (optional):**
+  - If you connect a Canva account via the Antigravity Plugins Manager, you can keep master `1920×300` and `750×300` templates directly in Canva so non-technical team members can edit copy/photos and re-export anytime.
+
+### 3. Current banner asset sources & licensing note
+
+The current banners in `public/images/banners/` use real photography (no AI-generated art):
+- **Real client / project stills:** Celebrity Cricket Cup star lineup & Captain Suniel Shetty promo stills (`mOokta31Fmk`, `jP2MyjpYrxE`), *Kutumb: The Family* T-Series HD stills (`cT3qrNGiQrM`, `0_Sg26I9pts`), and director Amit Shree Yadav's local portrait (`public/images/amit-shree-yadav.jpg`).
+- **Wikimedia Commons (`CC BY-SA 4.0`) backdrops:** The Ekana Stadium wide shot (`File:Ekana Cricket Stadium, Lucknow.jpg`) and generic runway backdrop (`File:Fashion Runway.jpg`) are licensed under **CC BY-SA 4.0** (which requires attribution and ShareAlike). Before running paid commercial campaigns, replace those two backdrops with client-owned event photos or CC0/royalty-free photography, or include proper CC BY-SA attribution.
 
 ## Swapping `RegisterButton` when registration pages are built
 

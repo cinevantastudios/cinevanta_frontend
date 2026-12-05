@@ -74,6 +74,7 @@ html {
   font-size: var(--layout-root-scale);
   background-color: var(--cream);
   color: var(--ink);
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -121,11 +122,11 @@ body {
 }
 
 .text-h1 {
-  font-size: clamp(40px, 6.75vw, 86.4px);
+  font-size: clamp(34px, 6.75vw, 86.4px);
 }
 
 .text-h2 {
-  font-size: clamp(32.4px, 4.5vw, 61.2px);
+  font-size: clamp(28.8px, 4.5vw, 61.2px);
 }
 
 .text-h3 {
@@ -151,8 +152,14 @@ body {
 }
 
 .text-wordmark-giant {
-  font-size: clamp(64.8px, 11.16vw, 142.2px);
+  font-size: clamp(28px, 10vw, 76px);
   line-height: 0.92;
+}
+
+@media (min-width: 768px) {
+  .text-wordmark-giant {
+    font-size: clamp(64.8px, 11.16vw, 142.2px);
+  }
 }
 
 /* Outlined display text (Spec 4.3 & 6) */
@@ -196,6 +203,26 @@ body {
 
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes reel-scroll-y {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
   }
 }
 
@@ -285,12 +312,52 @@ body {
   animation: marquee-scroll 30s linear infinite;
 }
 
-.animate-marquee:hover {
+.animate-marquee:hover,
+.animate-marquee:focus-within {
   animation-play-state: paused;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse 34s linear infinite;
+}
+
+.animate-marquee-reverse:hover,
+.animate-marquee-reverse:focus-within {
+  animation-play-state: paused;
+}
+
+.animate-reel-scroll {
+  animation: reel-scroll-y 20s linear infinite;
+}
+
+.animate-reel-scroll:hover,
+.animate-reel-scroll:focus-within {
+  animation-play-state: paused;
+}
+
+/* Hides native scrollbar chrome on custom continuous-scroll reel rails while keeping wheel/touch scrolling active */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 .animate-skeleton {
   animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* Hero CTA pair only: stationary outer wrappers keep hit-boxes fixed while hovered button zooms in and sibling zooms out */
+@media (hover: hover) {
+  .hero-cta-group > div:hover > * {
+    scale: 1.05;
+  }
+
+  .hero-cta-group:has(> div:hover) > div:not(:hover) > * {
+    scale: 0.94;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -298,8 +365,15 @@ body {
     scroll-behavior: auto;
   }
 
+  .hero-cta-group > div:hover > *,
+  .hero-cta-group:has(> div:hover) > div:not(:hover) > * {
+    scale: 1;
+  }
+
   .animate-badge-spin,
   .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-reel-scroll,
   .animate-skeleton {
     animation: none;
   }

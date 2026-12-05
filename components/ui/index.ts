@@ -1,5 +1,5 @@
 export { ArrowRightIcon, Button, type ButtonProps, type ButtonVariant } from "./Button";
-export { Sticker, type StickerProps } from "./Sticker";
+export { Sticker, StickerLink, type StickerProps } from "./Sticker";
 export { SectionHeading, type SectionHeadingProps } from "./SectionHeading";
 export { Container, type ContainerProps } from "./Container";
 export { Section, type SectionProps, type SectionTone } from "./Section";

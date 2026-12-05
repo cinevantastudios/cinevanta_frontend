@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Section } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { EventsView } from "@/components/events/EventsView";
 import { JsonLd, buildEventJsonLd } from "@/components/seo/JsonLd";
 import { getEvents } from "@/lib/api-client";
@@ -7,6 +7,8 @@ import { content } from "@/lib/content";
 import { routes } from "@/lib/site";
 import { createPageMetadata } from "@/lib/utils";
 import type { EventStatus } from "@/types/api";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = createPageMetadata({
   title: content.events.pageTitle,
@@ -43,9 +45,9 @@ export default async function EventsPage({ searchParams }: EventsPageProps) {
       {upcomingEvents.map((event) => (
         <JsonLd key={event.id} data={buildEventJsonLd(event)} />
       ))}
-      <Section tone="cream" className="pt-12 pb-16 md:pt-16 lg:pt-20">
-        <Container className="space-y-10">
-          <div className="max-w-[65ch] space-y-4">
+      <section className="bg-cream py-10 text-ink md:py-12 lg:py-14">
+        <Container className="space-y-8">
+          <div className="max-w-[65ch] space-y-2.5">
             <h1 className="font-display-expanded text-h1 text-ink">
               {content.events.pageTitle}
             </h1>
@@ -58,7 +60,7 @@ export default async function EventsPage({ searchParams }: EventsPageProps) {
             pastEvents={pastEvents}
           />
         </Container>
-      </Section>
+      </section>
     </main>
   );
 }

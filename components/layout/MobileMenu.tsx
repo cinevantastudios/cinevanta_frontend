@@ -137,15 +137,20 @@ export function MobileMenu({
                   tabIndex={open ? 0 : -1}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "font-display-expanded text-h2 inline-block origin-left py-1 text-ink",
-                    "transition-transform duration-200 ease-[var(--ease-move)]",
-                    "hover:-translate-y-0.5 hover:rotate-[0.6deg]",
-                    "focus-visible:-translate-y-0.5 focus-visible:rotate-[0.6deg]",
-                    "motion-reduce:transform-none",
+                    "font-display-expanded text-h2 group inline-block origin-left py-1 text-ink",
                     isActive && "scale-[1.08]",
                   )}
                 >
-                  {item.label}
+                  <span
+                    className={cn(
+                      "inline-block transition-transform duration-200 ease-[var(--ease-move)]",
+                      "group-hover:-translate-y-0.5 group-hover:rotate-[0.6deg]",
+                      "group-focus-visible:-translate-y-0.5 group-focus-visible:rotate-[0.6deg]",
+                      "motion-reduce:transform-none",
+                    )}
+                  >
+                    {item.label}
+                  </span>
                 </Link>
               </li>
             );

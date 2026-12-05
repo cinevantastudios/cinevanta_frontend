@@ -9,6 +9,8 @@ export interface RegisterButtonProps {
   eventId?: string;
   eventTitle?: string;
   variant?: ButtonVariant;
+  hoverVariant?: "default" | "yellow";
+  bordered?: boolean;
   label?: string;
   withArrow?: boolean;
   fullWidth?: boolean;
@@ -26,6 +28,8 @@ export function RegisterButton({
   eventId,
   eventTitle,
   variant = "yellow",
+  hoverVariant = "default",
+  bordered = false,
   label = content.events.registerLabel,
   withArrow = false,
   fullWidth = false,
@@ -40,6 +44,8 @@ export function RegisterButton({
       <Button
         href={hrefFallback}
         variant={variant}
+        hoverVariant={hoverVariant}
+        bordered={bordered}
         withArrow={withArrow}
         fullWidth={fullWidth}
         onClick={onAction}
@@ -65,6 +71,8 @@ export function RegisterButton({
         <Button
           type="button"
           variant={variant}
+          hoverVariant={hoverVariant}
+          bordered={bordered}
           withArrow={withArrow}
           fullWidth={fullWidth}
           className={className}

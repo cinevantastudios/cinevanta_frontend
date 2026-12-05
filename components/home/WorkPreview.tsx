@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { Container, EmptyState, Section, SectionHeading } from "@/components/ui";
+import { Container, EmptyState, SectionHeading, StickerLink } from "@/components/ui";
 import { WorkDialog } from "@/components/work/WorkDialog";
 import { WorkFrame } from "@/components/work/WorkFrame";
 import { content } from "@/lib/content";
@@ -19,23 +18,18 @@ export function WorkPreview({ items }: WorkPreviewProps) {
   const hasItems = visibleItems.length > 0;
 
   return (
-    <Section tone="sand" bordered aria-labelledby="work-heading">
-      <Container className="space-y-10 md:space-y-12">
+    <section
+      aria-labelledby="work-heading"
+      className="border-y-2 border-ink bg-sand py-11 text-ink md:py-14 lg:py-16"
+    >
+      <Container className="space-y-8 md:space-y-10">
         <SectionHeading
           id="work-heading"
           title={content.work.heading}
-          sticker={content.work.sticker}
-          action={
-            <Link
-              href={routes.work}
-              className="inline-flex min-h-[2.75rem] items-center text-[0.9375rem] font-semibold text-ink underline decoration-2 underline-offset-[6px] transition-opacity duration-150 hover:opacity-75"
-            >
-              {content.work.seeAll}
-            </Link>
-          }
+          action={<StickerLink href={routes.work}>{content.work.seeAll}</StickerLink>}
         />
 
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-9">
           {[0, 1, 2].map((slotIndex) => {
             const item = visibleItems[slotIndex];
             const fallback = content.work.homePlaceholders[slotIndex];
@@ -56,7 +50,7 @@ export function WorkPreview({ items }: WorkPreviewProps) {
       </Container>
 
       <WorkDialog item={selected} onClose={() => setSelected(null)} />
-    </Section>
+    </section>
   );
 }
 

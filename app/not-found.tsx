@@ -8,20 +8,20 @@ import { content } from "@/lib/content";
 export default function NotFound() {
   return (
     <main id="main-content">
-      <Section tone="cream" className="py-20 md:py-28">
+      <Section tone="cream" className="py-14 sm:py-20 md:py-28">
         <Container className="space-y-6">
-          <h1 className="font-display-expanded text-h1 text-ink">
+          <h1 className="font-display-expanded text-h1 leading-[1.04] text-ink md:leading-[0.94]">
             {content.errors.notFoundTitle}
           </h1>
-          <p className="max-w-[46ch] text-[1.125rem] text-muted">
+          <p className="max-w-[46ch] text-[1rem] leading-[1.6] text-muted sm:text-[1.125rem]">
             {content.errors.notFoundDescription}
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Button href="/" variant="ink" withArrow>
+          <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <Button href="/" variant="ink" withArrow className="w-full sm:w-auto">
               {content.errors.notFoundCta}
             </Button>
             {content.errors.notFoundLinks.map((link) => (
-              <Button key={link.href} href={link.href} variant="outline">
+              <Button key={link.href} href={link.href} variant="outline" className="w-full sm:w-auto">
                 {link.label}
               </Button>
             ))}

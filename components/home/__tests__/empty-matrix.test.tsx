@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { AdStrip } from "@/components/ads/AdStrip";
 import { EventsSection } from "@/components/home/EventsSection";
 import { Hero } from "@/components/home/Hero";
+import { ShowreelSection } from "@/components/home/ShowreelSection";
 import { getMockAds, getMockEvents } from "@/lib/mocks";
 
 describe("Empty-state matrix (Spec section 15)", () => {
@@ -24,14 +25,15 @@ describe("Empty-state matrix (Spec section 15)", () => {
         <div>
           <AdStrip ads={ads} />
           <main id="main-content">
-            <Hero showreel={null} />
+            <Hero />
+            <ShowreelSection videos={[]} />
             <EventsSection upcomingEvents={upcoming} pastEvents={past} />
           </main>
         </div>,
       );
 
-      // Hero media always renders whether or not ads exist
-      expect(screen.getByText("[SHOWREEL OR HERO STILL]")).toBeInTheDocument();
+      // Showreel section always renders cleanly even when no videos or ads exist
+      expect(screen.getByText("[SHOWREEL STILL]")).toBeInTheDocument();
 
       if (scenario.hasAds) {
         expect(screen.getByRole("region", { name: "Featured events" })).toBeInTheDocument();
@@ -41,7 +43,7 @@ describe("Empty-state matrix (Spec section 15)", () => {
 
       if (scenario.hasEvents) {
         expect(
-          screen.getByText("Celebrity Cricket Cup — Next Edition Showcase"),
+          screen.getByText("Cinevanta Live Showcase — Mock Event"),
         ).toBeInTheDocument();
       } else {
         expect(
